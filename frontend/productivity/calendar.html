@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calendar · RoutineX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar-mount"></nav>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Calendar</h1>
+          <p class="subtitle">Every deadline and meeting, one grid.</p>
+        </div>
+        <button class="btn btn-primary" id="new-event-btn">+ New event</button>
+      </div>
+
+      <section class="glass-card">
+        <div class="cal-header">
+          <button class="btn btn-ghost btn-icon" id="prev-month-btn" aria-label="Previous month">‹</button>
+          <h3 id="cal-month-label">Month</h3>
+          <button class="btn btn-ghost btn-icon" id="next-month-btn" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-grid" id="cal-dow-row"></div>
+        <div class="cal-grid" id="cal-grid" style="margin-top:6px;"></div>
+      </section>
+
+      <section class="glass-card" style="margin-top:20px;">
+        <h3 style="margin-bottom:12px;" id="day-panel-title">Select a date</h3>
+        <div class="entry-list" id="day-events-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="event-modal-title">New Event</h3>
+        <button class="modal-close" id="event-modal-close">&times;</button>
+      </div>
+      <form id="event-form">
+        <input type="hidden" id="event-id" />
+        <div class="field">
+          <label for="event-title">Title</label>
+          <input type="text" id="event-title" required maxlength="150" placeholder="e.g. Viva presentation" />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date" required />
+          </div>
+          <div class="field">
+            <label for="event-type">Type</label>
+            <select id="event-type">
+              <option value="meeting">Meeting</option>
+              <option value="deadline">Deadline</option>
+              <option value="personal">Personal</option>
+              <option value="study">Study</option>
+              <option value="work">Work</option>
+              <option value="other" selected>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="flex-direction:row; align-items:center; gap:8px;">
+          <input type="checkbox" id="event-all-day" style="width:auto;" />
+          <label for="event-all-day" style="margin:0;">All-day event</label>
+        </div>
+        <div class="form-row" id="event-time-row">
+          <div class="field">
+            <label for="event-start">Start time</label>
+            <input type="time" id="event-start" />
+          </div>
+          <div class="field">
+            <label for="event-end">End time</label>
+            <input type="time" id="event-end" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="event-location">Location</label>
+          <input type="text" id="event-location" placeholder="Optional…" />
+        </div>
+        <div class="field">
+          <label for="event-description">Description</label>
+          <textarea id="event-description" placeholder="Optional details…"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="event-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/calendar.js?v=5"></script>
+</body>
+</html>

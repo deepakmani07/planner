@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reminders · RoutineX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar-mount"></nav>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Reminders</h1>
+          <p class="subtitle">Nothing important slips through.</p>
+        </div>
+        <button class="btn btn-primary" id="new-reminder-btn">+ New reminder</button>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filter-active">
+          <option value="">All reminders</option>
+          <option value="true" selected>Active only</option>
+          <option value="false">Inactive only</option>
+        </select>
+        <select id="filter-module">
+          <option value="">Any module</option>
+          <option value="goal">Goal</option>
+          <option value="task">Task</option>
+          <option value="planner">Planner</option>
+          <option value="calendar">Calendar</option>
+          <option value="study">Study</option>
+          <option value="work">Work</option>
+          <option value="general">General</option>
+        </select>
+      </div>
+
+      <section class="glass-card">
+        <div class="entry-list" id="reminders-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="reminder-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="reminder-modal-title">New Reminder</h3>
+        <button class="modal-close" id="reminder-modal-close">&times;</button>
+      </div>
+      <form id="reminder-form">
+        <input type="hidden" id="reminder-id" />
+        <div class="field">
+          <label for="reminder-title">Title</label>
+          <input type="text" id="reminder-title" required maxlength="150" placeholder="e.g. Take medication" />
+        </div>
+        <div class="field">
+          <label for="reminder-message">Message</label>
+          <textarea id="reminder-message" placeholder="Optional details…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="reminder-remind-at">Remind at</label>
+            <input type="datetime-local" id="reminder-remind-at" required />
+          </div>
+          <div class="field">
+            <label for="reminder-repeat">Repeat</label>
+            <select id="reminder-repeat">
+              <option value="none">Never</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reminder-related-module">Related module</label>
+          <select id="reminder-related-module">
+            <option value="">None</option>
+            <option value="goal">Goal</option>
+            <option value="task">Task</option>
+            <option value="planner">Planner</option>
+            <option value="calendar">Calendar</option>
+            <option value="study">Study</option>
+            <option value="work">Work</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="reminder-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save reminder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/reminders.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weight Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>⚖️ Weight Tracker</h1>
+      <p class="rx-subtitle">Track your weight over time against your goal.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Progress</h2>
+    <div class="rx-grid" id="progressGrid">
+      <div class="rx-stat"><div class="rx-stat-value" id="statCurrent">-</div><div class="rx-stat-label">Current (kg)</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statTarget">-</div><div class="rx-stat-label">Target (kg)</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statRemaining">-</div><div class="rx-stat-label">Remaining (kg)</div></div>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Set Goal</h2>
+    <form class="rx-form" id="goalForm">
+      <div class="rx-field">
+        <label for="targetWeight">Target weight (kg) *</label>
+        <input type="number" id="targetWeight" name="target_weight_kg" min="0" step="0.1" required />
+      </div>
+      <div class="rx-field">
+        <label for="targetDate">Target date</label>
+        <input type="date" id="targetDate" name="target_date" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-secondary">Save Goal</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log Weight</h2>
+    <form class="rx-form" id="weightForm">
+      <div class="rx-field">
+        <label for="weight">Weight (kg) *</label>
+        <input type="number" id="weight" name="weight_kg" min="0" step="0.1" required />
+        <div class="rx-error" id="err_weight_kg"></div>
+      </div>
+      <div class="rx-field">
+        <label for="bodyFat">Body fat %</label>
+        <input type="number" id="bodyFat" name="body_fat_pct" min="0" max="100" step="0.1" />
+      </div>
+      <div class="rx-field">
+        <label for="muscleMass">Muscle mass (kg)</label>
+        <input type="number" id="muscleMass" name="muscle_mass_kg" min="0" step="0.1" />
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Add Entry</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>History</h2>
+    <div class="rx-table-wrap">
+      <table class="rx-table">
+        <thead><tr><th>Date</th><th>Weight</th><th>Body Fat %</th><th>Muscle (kg)</th><th></th></tr></thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <div class="rx-empty" id="emptyState" style="display:none;">No weight entries yet.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/weight.js?v=5"></script>
+</body>
+</html>

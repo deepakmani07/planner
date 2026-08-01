@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings | RoutineX</title>
+<link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+<section class="settings" id="settings-root">
+
+  <header class="settings__header">
+    <div>
+      <h1 class="settings__title">Settings</h1>
+      <p class="settings__subtitle">Manage your profile, preferences, and account.</p>
+    </div>
+  </header>
+
+  <div id="settings-status" class="settings__status" role="status" aria-live="polite"></div>
+
+  <section class="glass-card">
+    <h2 class="settings__section-title">Profile</h2>
+    <form id="profile-form" class="settings__form">
+      <label>Name<input type="text" name="name" maxlength="100" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Bio<textarea name="bio" maxlength="500" rows="3"></textarea></label>
+      <button type="submit" class="btn btn--primary">Save profile</button>
+    </form>
+  </section>
+
+  <section class="glass-card">
+    <h2 class="settings__section-title">Preferences</h2>
+    <form id="preferences-form" class="settings__form">
+      <label>Theme
+        <select name="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <label>Language
+        <select name="language">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="ta">Tamil</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+        </select>
+      </label>
+      <label>Timezone<input type="text" name="timezone" placeholder="e.g. Asia/Kolkata" /></label>
+      <label>Daily goal (minutes)<input type="number" name="daily_goal_minutes" min="0" max="1440" /></label>
+      <label class="settings__checkbox">
+        <input type="checkbox" name="notifications_enabled" /> Enable notifications
+      </label>
+      <label class="settings__checkbox">
+        <input type="checkbox" name="email_notifications" /> Email notifications
+      </label>
+      <div class="settings__form-actions">
+        <button type="submit" class="btn btn--primary">Save preferences</button>
+        <button type="button" id="reset-preferences-btn" class="btn btn--ghost">Reset to defaults</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="glass-card">
+    <h2 class="settings__section-title">Change password</h2>
+    <form id="password-form" class="settings__form">
+      <label>Current password<input type="password" name="current_password" required autocomplete="current-password" /></label>
+      <label>New password<input type="password" name="new_password" required minlength="8" autocomplete="new-password" /></label>
+      <button type="submit" class="btn btn--primary">Update password</button>
+    </form>
+  </section>
+
+  <section class="glass-card settings__danger">
+    <h2 class="settings__section-title">Danger zone</h2>
+    <p class="settings__hint">Deactivating your account signs you out everywhere and disables sign-in. Your data is kept, not deleted.</p>
+    <button type="button" id="deactivate-btn" class="btn btn--danger">Deactivate account</button>
+  </section>
+
+</section>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="settings.js?v=5"></script>
+</body>
+</html>

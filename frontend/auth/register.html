@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create account | RoutineX</title>
+<link rel="stylesheet" href="../shared/css/auth.css" />
+</head>
+<body>
+  <div class="rx-auth-shell">
+    <div class="rx-auth-card">
+      <div class="rx-auth-brand">
+        <div class="rx-auth-mark">R</div>
+        <div>
+          <h1>RoutineX</h1>
+          <p>Your Personal Productivity &amp; Wellness Companion</p>
+        </div>
+      </div>
+
+      <h2 class="rx-auth-title">Create your account</h2>
+      <p id="rx-auth-error" class="rx-auth-error" role="alert"></p>
+
+      <form id="register-form" class="rx-auth-form">
+        <label>
+          Name
+          <input type="text" name="name" required minlength="2" maxlength="100" placeholder="Your name" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" />
+        </label>
+        <p class="rx-auth-hint">Use 8+ characters with at least one uppercase letter, one lowercase letter, and one number.</p>
+        <button type="submit" class="rx-auth-submit">Create account</button>
+      </form>
+
+      <p class="rx-auth-switch">
+        Already have an account? <a href="login.html">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>
+    const API_BASE = window.ROUTINEX_API_BASE || "http://localhost:5000";
+    const form = document.getElementById("register-form");
+    const errorEl = document.getElementById("rx-auth-error");
+
+    if (RXAuth.isLoggedIn()) {
+      window.location.href = "../productivity/index.html";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.textContent = "";
+      const submitBtn = form.querySelector("button[type=submit]");
+      submitBtn.disabled = true;
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        password: form.password.value,
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (!res.ok || json.success === false) {
+          const detail = Array.isArray(json.errors) ? json.errors.join(" ") : null;
+          throw new Error(detail || json.message || "Could not create account");
+        }
+        RXAuth.setSession({
+          access_token: json.data.access_token,
+          refresh_token: json.data.refresh_token,
+          user: json.data.user,
+        });
+        window.location.href = "../productivity/index.html";
+      } catch (err) {
+        errorEl.textContent = err.message || "Could not create account. Please try again.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

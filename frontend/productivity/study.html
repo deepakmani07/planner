@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Tracker · RoutineX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar-mount"></nav>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Study Tracker</h1>
+          <p class="subtitle">Every session logged, every streak counted.</p>
+        </div>
+        <button class="btn btn-primary" id="new-session-btn">+ Log session</button>
+      </div>
+
+      <section class="grid grid-stats" style="margin-bottom:22px;" id="study-stat-cards"></section>
+
+      <div class="filter-bar">
+        <input type="text" id="filter-subject" placeholder="Filter by subject…" />
+        <select id="filter-type">
+          <option value="">All types</option>
+          <option value="reading">Reading</option>
+          <option value="practice">Practice</option>
+          <option value="revision">Revision</option>
+          <option value="mock_test">Mock test</option>
+          <option value="lecture">Lecture</option>
+          <option value="other">Other</option>
+        </select>
+        <input type="date" id="filter-start" title="From date" />
+        <input type="date" id="filter-end" title="To date" />
+      </div>
+
+      <section class="glass-card">
+        <div class="entry-list" id="sessions-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="session-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="session-modal-title">Log Study Session</h3>
+        <button class="modal-close" id="session-modal-close">&times;</button>
+      </div>
+      <form id="session-form">
+        <input type="hidden" id="session-id" />
+        <div class="form-row">
+          <div class="field">
+            <label for="session-subject">Subject</label>
+            <input type="text" id="session-subject" required maxlength="100" placeholder="e.g. DBMS" />
+          </div>
+          <div class="field">
+            <label for="session-topic">Topic</label>
+            <input type="text" id="session-topic" placeholder="e.g. Normalization" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="session-type">Session type</label>
+            <select id="session-type">
+              <option value="reading">Reading</option>
+              <option value="practice">Practice</option>
+              <option value="revision">Revision</option>
+              <option value="mock_test">Mock test</option>
+              <option value="lecture">Lecture</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="session-date">Date</label>
+            <input type="date" id="session-date" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="session-duration">Duration (minutes)</label>
+            <input type="number" id="session-duration" min="0" max="1440" value="30" />
+          </div>
+          <div class="field">
+            <label for="session-rating">Productivity rating (1–5)</label>
+            <select id="session-rating">
+              <option value="">No rating</option>
+              <option value="1">1 — distracted</option>
+              <option value="2">2</option>
+              <option value="3">3 — okay</option>
+              <option value="4">4</option>
+              <option value="5">5 — deep focus</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="session-notes">Notes</label>
+          <textarea id="session-notes" placeholder="What did you cover?"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="session-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/study.js?v=5"></script>
+</body>
+</html>

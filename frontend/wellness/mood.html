@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mood Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>🙂 Mood Tracker</h1>
+      <p class="rx-subtitle">Check in with how you're feeling and spot patterns over time.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Mood Breakdown (last 30 entries)</h2>
+    <div id="moodBreakdown" class="rx-grid"></div>
+    <p style="color:var(--color-text-muted); font-size:0.85rem; margin-top:10px;">
+      Average intensity: <strong id="avgIntensity">-</strong> / 5
+    </p>
+  </div>
+
+  <div class="rx-card">
+    <h2>How are you feeling?</h2>
+    <form class="rx-form" id="moodForm">
+      <div class="rx-field">
+        <label for="mood">Mood *</label>
+        <select id="mood" name="mood" required>
+          <option value="happy">😄 Happy</option>
+          <option value="excited">🤩 Excited</option>
+          <option value="calm">😌 Calm</option>
+          <option value="neutral" selected>😐 Neutral</option>
+          <option value="tired">😴 Tired</option>
+          <option value="anxious">😟 Anxious</option>
+          <option value="stressed">😫 Stressed</option>
+          <option value="sad">😢 Sad</option>
+          <option value="angry">😠 Angry</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="intensity">Intensity (1-5)</label>
+        <input type="number" id="intensity" name="intensity" min="1" max="5" value="3" />
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <label for="triggers">Triggers (optional)</label>
+        <input type="text" id="triggers" name="triggers" maxlength="300" placeholder="e.g. work deadline" />
+      </div>
+      <div class="rx-field">
+        <label for="notes">Notes</label>
+        <input type="text" id="notes" name="notes" maxlength="500" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Log Mood</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Mood History</h2>
+    <div class="rx-list" id="entriesList"></div>
+    <div class="rx-empty" id="emptyState" style="display:none;">No mood entries yet.</div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/mood.js?v=5"></script>
+</body>
+</html>

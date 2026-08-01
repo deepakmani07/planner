@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Health Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>❤️ Health Tracker</h1>
+      <p class="rx-subtitle">Log vitals like blood pressure, heart rate, blood sugar and more.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Latest Readings</h2>
+    <div class="rx-grid" id="latestGrid"></div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log a Reading</h2>
+    <form class="rx-form" id="healthForm">
+      <div class="rx-field">
+        <label for="metricType">Metric *</label>
+        <select id="metricType" name="metric_type" required>
+          <option value="blood_pressure">Blood Pressure</option>
+          <option value="heart_rate">Heart Rate</option>
+          <option value="blood_sugar">Blood Sugar</option>
+          <option value="temperature">Temperature</option>
+          <option value="spo2">SpO2</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="value" id="valueLabel">Value *</label>
+        <input type="number" id="value" name="value" min="0" step="0.1" required />
+      </div>
+      <div class="rx-field" id="secondaryWrap">
+        <label for="valueSecondary">Diastolic (BP only)</label>
+        <input type="number" id="valueSecondary" name="value_secondary" min="0" step="0.1" />
+      </div>
+      <div class="rx-field">
+        <label for="unit">Unit *</label>
+        <input type="text" id="unit" name="unit" required maxlength="20" placeholder="mmHg / bpm / mg/dL / °C / %" />
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <label for="notes">Notes</label>
+        <input type="text" id="notes" name="notes" maxlength="500" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Log Reading</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Reading History</h2>
+    <div class="rx-field" style="max-width:220px; margin-bottom:12px;">
+      <label for="filterMetric">Filter by metric</label>
+      <select id="filterMetric">
+        <option value="">All</option>
+        <option value="blood_pressure">Blood Pressure</option>
+        <option value="heart_rate">Heart Rate</option>
+        <option value="blood_sugar">Blood Sugar</option>
+        <option value="temperature">Temperature</option>
+        <option value="spo2">SpO2</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="rx-table-wrap">
+      <table class="rx-table">
+        <thead><tr><th>Date</th><th>Metric</th><th>Value</th><th>Unit</th><th></th></tr></thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <div class="rx-empty" id="emptyState" style="display:none;">No readings logged yet.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/health.js?v=5"></script>
+</body>
+</html>

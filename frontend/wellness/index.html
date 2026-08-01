@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trackers | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+<style>
+  .rx-tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .rx-tracker-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-decoration: none;
+    color: var(--color-text);
+    display: block;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .rx-tracker-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+  .rx-tracker-emoji { font-size: 1.8rem; }
+  .rx-tracker-name { font-weight: 700; margin-top: 8px; }
+  .rx-tracker-desc { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 4px; }
+  .rx-section-title { margin: 28px 0 12px; font-size: 1rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <h1>RoutineX — Trackers</h1>
+      <p class="rx-subtitle">Your Personal Productivity &amp; Wellness Companion</p>
+    </div>
+  </div>
+
+  <p class="rx-section-title">Health &amp; Wellness</p>
+  <div class="rx-tracker-grid">
+    <a class="rx-tracker-card" href="nutrition.html"><div class="rx-tracker-emoji">🍎</div><div class="rx-tracker-name">Nutrition</div><div class="rx-tracker-desc">Log meals, calories &amp; macros</div></a>
+    <a class="rx-tracker-card" href="water.html"><div class="rx-tracker-emoji">💧</div><div class="rx-tracker-name">Water</div><div class="rx-tracker-desc">Track daily hydration</div></a>
+    <a class="rx-tracker-card" href="sleep.html"><div class="rx-tracker-emoji">😴</div><div class="rx-tracker-name">Sleep</div><div class="rx-tracker-desc">Log sleep &amp; wake times</div></a>
+    <a class="rx-tracker-card" href="mood.html"><div class="rx-tracker-emoji">🙂</div><div class="rx-tracker-name">Mood</div><div class="rx-tracker-desc">Check in on how you feel</div></a>
+    <a class="rx-tracker-card" href="weight.html"><div class="rx-tracker-emoji">⚖️</div><div class="rx-tracker-name">Weight</div><div class="rx-tracker-desc">Track weight against goals</div></a>
+    <a class="rx-tracker-card" href="health.html"><div class="rx-tracker-emoji">❤️</div><div class="rx-tracker-name">Health</div><div class="rx-tracker-desc">Log vitals like BP &amp; heart rate</div></a>
+    <a class="rx-tracker-card" href="selfcare.html"><div class="rx-tracker-emoji">🧘</div><div class="rx-tracker-name">Self Care</div><div class="rx-tracker-desc">Track meditation, rest &amp; more</div></a>
+  </div>
+
+  <p class="rx-section-title">Habits</p>
+  <div class="rx-tracker-grid">
+    <a class="rx-tracker-card" href="habit.html"><div class="rx-tracker-emoji">✅</div><div class="rx-tracker-name">Habits</div><div class="rx-tracker-desc">Build streaks &amp; consistency</div></a>
+  </div>
+
+  <p class="rx-section-title">Finance</p>
+  <div class="rx-tracker-grid">
+    <a class="rx-tracker-card" href="expense.html"><div class="rx-tracker-emoji">💸</div><div class="rx-tracker-name">Expenses</div><div class="rx-tracker-desc">Track your spending</div></a>
+    <a class="rx-tracker-card" href="budget.html"><div class="rx-tracker-emoji">📊</div><div class="rx-tracker-name">Budget</div><div class="rx-tracker-desc">Set monthly category limits</div></a>
+    <a class="rx-tracker-card" href="income.html"><div class="rx-tracker-emoji">💰</div><div class="rx-tracker-name">Income</div><div class="rx-tracker-desc">Track income sources</div></a>
+  </div>
+
+  <p class="rx-section-title">Documents</p>
+  <div class="rx-tracker-grid">
+    <a class="rx-tracker-card" href="vault.html"><div class="rx-tracker-emoji">🗂️</div><div class="rx-tracker-name">Document Vault</div><div class="rx-tracker-desc">Store important files securely</div></a>
+  </div>
+</div>
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+</body>
+</html>

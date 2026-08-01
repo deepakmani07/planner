@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Expense Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>💸 Expense Tracker</h1>
+      <p class="rx-subtitle">Log spending and see where your money goes.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>This Month's Breakdown</h2>
+    <div class="rx-stat" style="max-width:220px; margin-bottom:14px;">
+      <div class="rx-stat-value" id="statTotal">₹0</div><div class="rx-stat-label">Total Spent</div>
+    </div>
+    <div class="rx-grid" id="breakdownGrid"></div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log Expense</h2>
+    <form class="rx-form" id="expenseForm">
+      <div class="rx-field">
+        <label for="category">Category *</label>
+        <select id="category" name="category" required>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="rent">Rent</option>
+          <option value="utilities">Utilities</option>
+          <option value="shopping">Shopping</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="health">Health</option>
+          <option value="education">Education</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="amount">Amount *</label>
+        <input type="number" id="amount" name="amount" min="0" step="0.01" required />
+        <div class="rx-error" id="err_amount"></div>
+      </div>
+      <div class="rx-field">
+        <label for="paymentMethod">Payment method</label>
+        <select id="paymentMethod" name="payment_method">
+          <option value="cash">Cash</option>
+          <option value="card">Card</option>
+          <option value="upi">UPI</option>
+          <option value="bank_transfer">Bank Transfer</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" maxlength="300" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Add Expense</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Recent Expenses</h2>
+    <div class="rx-table-wrap">
+      <table class="rx-table">
+        <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Method</th><th>Note</th><th></th></tr></thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <div class="rx-empty" id="emptyState" style="display:none;">No expenses logged yet.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/expense.js?v=5"></script>
+</body>
+</html>

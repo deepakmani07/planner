@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nutrition Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>🍎 Nutrition Tracker</h1>
+      <p class="rx-subtitle">Log meals and keep an eye on your daily calories &amp; macros.</p>
+    </div>
+    <div class="rx-field" style="min-width:160px;">
+      <label for="filterDate">View date</label>
+      <input type="date" id="filterDate" />
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Today's Summary</h2>
+    <div class="rx-grid" id="summaryGrid">
+      <div class="rx-stat"><div class="rx-stat-value" id="statCalories">0</div><div class="rx-stat-label">Calories</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statProtein">0g</div><div class="rx-stat-label">Protein</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statCarbs">0g</div><div class="rx-stat-label">Carbs</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statFats">0g</div><div class="rx-stat-label">Fats</div></div>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log a Meal</h2>
+    <form class="rx-form" id="nutritionForm">
+      <div class="rx-field">
+        <label for="foodName">Food name *</label>
+        <input type="text" id="foodName" name="food_name" placeholder="e.g. Grilled chicken salad" required maxlength="150" />
+        <div class="rx-error" id="err_food_name"></div>
+      </div>
+      <div class="rx-field">
+        <label for="mealType">Meal type *</label>
+        <select id="mealType" name="meal_type" required>
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack">Snack</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="quantity">Quantity</label>
+        <input type="text" id="quantity" name="quantity" placeholder="e.g. 200g" maxlength="50" />
+      </div>
+      <div class="rx-field">
+        <label for="calories">Calories *</label>
+        <input type="number" id="calories" name="calories" min="0" step="1" required />
+        <div class="rx-error" id="err_calories"></div>
+      </div>
+      <div class="rx-field">
+        <label for="protein">Protein (g)</label>
+        <input type="number" id="protein" name="protein_g" min="0" step="0.1" />
+      </div>
+      <div class="rx-field">
+        <label for="carbs">Carbs (g)</label>
+        <input type="number" id="carbs" name="carbs_g" min="0" step="0.1" />
+      </div>
+      <div class="rx-field">
+        <label for="fats">Fats (g)</label>
+        <input type="number" id="fats" name="fats_g" min="0" step="0.1" />
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Add Entry</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Meal Log</h2>
+    <div class="rx-table-wrap">
+      <table class="rx-table" id="entriesTable">
+        <thead>
+          <tr><th>Food</th><th>Meal</th><th>Cal</th><th>P/C/F (g)</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <div class="rx-empty" id="emptyState" style="display:none;">No meals logged yet. Add your first entry above.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/nutrition.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document Vault | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>🗂️ Document Vault</h1>
+      <p class="rx-subtitle">Securely store important documents like IDs, certificates and records.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Upload Document</h2>
+    <form id="vaultForm">
+      <div class="rx-form" style="margin-bottom:14px;">
+        <div class="rx-field">
+          <label for="title">Title *</label>
+          <input type="text" id="title" name="title" required maxlength="150" placeholder="e.g. Passport copy" />
+          <div class="rx-error" id="err_title"></div>
+        </div>
+        <div class="rx-field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="id_proof">ID Proof</option>
+            <option value="certificate">Certificate</option>
+            <option value="medical">Medical</option>
+            <option value="finance">Finance</option>
+            <option value="education">Education</option>
+            <option value="other" selected>Other</option>
+          </select>
+        </div>
+        <div class="rx-field">
+          <label for="notes">Notes</label>
+          <input type="text" id="notes" name="notes" maxlength="500" />
+        </div>
+      </div>
+      <label class="rx-file-input-wrap" id="dropZone" for="fileInput">
+        <span id="dropZoneText">Click to choose a file or drag it here<br/><small>PDF, DOC, DOCX, JPG, PNG, TXT, XLSX, CSV — up to 10 MB</small></span>
+        <input type="file" id="fileInput" name="file" style="display:none;" required />
+      </label>
+      <div class="rx-error" id="err_file"></div>
+      <div style="margin-top:14px;">
+        <button type="submit" class="rx-btn rx-btn-primary">Upload</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Your Documents</h2>
+    <div class="rx-field" style="max-width:220px; margin-bottom:12px;">
+      <label for="filterCategory">Filter by category</label>
+      <select id="filterCategory">
+        <option value="">All</option>
+        <option value="id_proof">ID Proof</option>
+        <option value="certificate">Certificate</option>
+        <option value="medical">Medical</option>
+        <option value="finance">Finance</option>
+        <option value="education">Education</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="rx-list" id="docsList"></div>
+    <div class="rx-empty" id="emptyState" style="display:none;">No documents uploaded yet.</div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/vault.js?v=5"></script>
+</body>
+</html>

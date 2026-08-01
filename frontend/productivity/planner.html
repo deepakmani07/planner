@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planner · RoutineX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar-mount"></nav>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Planner</h1>
+          <p class="subtitle">Block your day, then follow the blocks.</p>
+        </div>
+        <button class="btn btn-primary" id="new-entry-btn">+ Add block</button>
+      </div>
+
+      <div class="filter-bar" style="justify-content:space-between;">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-ghost btn-icon" id="prev-day-btn" aria-label="Previous day">‹</button>
+          <input type="date" id="plan-date-picker" />
+          <button class="btn btn-ghost btn-icon" id="next-day-btn" aria-label="Next day">›</button>
+          <button class="btn btn-ghost btn-sm" id="today-btn">Today</button>
+        </div>
+        <select id="filter-category" style="min-width:130px;">
+          <option value="">All categories</option>
+          <option value="study">Study</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="wellness">Wellness</option>
+          <option value="break">Break</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <section class="glass-card">
+        <div class="entry-list" id="planner-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="entry-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="entry-modal-title">New Block</h3>
+        <button class="modal-close" id="entry-modal-close">&times;</button>
+      </div>
+      <form id="entry-form">
+        <input type="hidden" id="entry-id" />
+        <div class="field">
+          <label for="entry-title">Title</label>
+          <input type="text" id="entry-title" required maxlength="150" placeholder="e.g. DBMS revision" />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="entry-date">Date</label>
+            <input type="date" id="entry-date" required />
+          </div>
+          <div class="field">
+            <label for="entry-category">Category</label>
+            <select id="entry-category">
+              <option value="study">Study</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="wellness">Wellness</option>
+              <option value="break">Break</option>
+              <option value="other" selected>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="entry-start">Start time</label>
+            <input type="time" id="entry-start" required />
+          </div>
+          <div class="field">
+            <label for="entry-end">End time</label>
+            <input type="time" id="entry-end" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="entry-notes">Notes</label>
+          <textarea id="entry-notes" placeholder="Optional details…"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="entry-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save block</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/planner.js?v=5"></script>
+</body>
+</html>

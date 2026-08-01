@@ -1,0 +1,86 @@
+:root {
+  --st-bg: #0f0d1b;
+  --st-purple: #8b5cf6;
+  --st-cyan: #22d3ee;
+  --st-glass: rgba(255, 255, 255, 0.06);
+  --st-glass-border: rgba(255, 255, 255, 0.12);
+  --st-text: #f1eefc;
+  --st-text-muted: #b6b0cf;
+  --st-danger: #fb7185;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 20%, #1c1730 0%, var(--st-bg) 55%);
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--st-text);
+}
+
+.settings {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.settings__header { margin-bottom: 0.25rem; }
+.settings__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #a78bfa, var(--st-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.settings__subtitle { margin: 0.25rem 0 0; color: var(--st-text-muted); font-size: 0.95rem; }
+.settings__status { min-height: 1.2rem; font-size: 0.85rem; color: #fbbf24; }
+
+.glass-card {
+  background: var(--st-glass);
+  border: 1px solid var(--st-glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  padding: 1.25rem 1.5rem;
+}
+
+.settings__section-title { margin: 0 0 1rem; font-size: 1.05rem; font-weight: 600; }
+
+.settings__form { display: flex; flex-direction: column; gap: 0.9rem; }
+.settings__form label {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  font-size: 0.82rem; color: var(--st-text-muted);
+}
+.settings__form input, .settings__form select, .settings__form textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--st-glass-border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  color: var(--st-text);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.settings__form input:focus, .settings__form select:focus, .settings__form textarea:focus {
+  outline: 2px solid var(--st-cyan); outline-offset: 1px;
+}
+.settings__checkbox { flex-direction: row !important; align-items: center; gap: 0.5rem !important; }
+.settings__checkbox input { width: auto; }
+.settings__form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.settings__hint { color: var(--st-text-muted); font-size: 0.85rem; margin: 0 0 0.9rem; }
+
+.btn {
+  border-radius: 10px; padding: 0.55rem 1rem; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; border: 1px solid transparent; align-self: flex-start;
+}
+.btn--primary { background: linear-gradient(90deg, var(--st-purple), var(--st-cyan)); color: #0f0d1b; }
+.btn--ghost { background: var(--st-glass); border-color: var(--st-glass-border); color: var(--st-text); }
+.btn--danger { background: rgba(251,113,133,0.15); border-color: var(--st-danger); color: var(--st-danger); }
+
+.settings__danger { border-color: rgba(251,113,133,0.35); }

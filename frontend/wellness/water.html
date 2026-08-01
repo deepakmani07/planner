@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Water Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>💧 Water Tracker</h1>
+      <p class="rx-subtitle">Stay on top of your daily hydration goal.</p>
+    </div>
+    <div class="rx-field" style="min-width:160px;">
+      <label for="filterDate">View date</label>
+      <input type="date" id="filterDate" />
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Today's Progress</h2>
+    <div class="rx-grid">
+      <div class="rx-stat"><div class="rx-stat-value" id="statTotal">0 ml</div><div class="rx-stat-label">Consumed</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statGoal">2000 ml</div><div class="rx-stat-label">Goal</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statPct">0%</div><div class="rx-stat-label">Progress</div></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="rx-progress"><div class="rx-progress-bar" id="progressBar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Quick Add</h2>
+    <form class="rx-form" id="waterForm">
+      <div class="rx-field">
+        <label for="amount">Amount (ml) *</label>
+        <input type="number" id="amount" name="amount_ml" min="1" step="1" required />
+        <div class="rx-error" id="err_amount"></div>
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Log Water</button>
+      </div>
+    </form>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="rx-btn rx-btn-secondary rx-btn-sm" data-ml="250">+250 ml (glass)</button>
+      <button class="rx-btn rx-btn-secondary rx-btn-sm" data-ml="500">+500 ml (bottle)</button>
+      <button class="rx-btn rx-btn-secondary rx-btn-sm" data-ml="1000">+1000 ml</button>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Daily Goal</h2>
+    <form class="rx-form" id="goalForm">
+      <div class="rx-field">
+        <label for="dailyGoal">Daily goal (ml) *</label>
+        <input type="number" id="dailyGoal" name="daily_goal_ml" min="1" step="1" required />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-secondary">Update Goal</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log</h2>
+    <div class="rx-list" id="entriesList"></div>
+    <div class="rx-empty" id="emptyState" style="display:none;">No water logged for this date yet.</div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/water.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sleep Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>😴 Sleep Tracker</h1>
+      <p class="rx-subtitle">Log your sleep and wake times to track rest quality.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Last 7 Entries Summary</h2>
+    <div class="rx-grid">
+      <div class="rx-stat"><div class="rx-stat-value" id="statAvgDuration">0h</div><div class="rx-stat-label">Avg Duration</div></div>
+      <div class="rx-stat"><div class="rx-stat-value" id="statAvgQuality">-</div><div class="rx-stat-label">Avg Quality (1-4)</div></div>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log Sleep</h2>
+    <form class="rx-form" id="sleepForm">
+      <div class="rx-field">
+        <label for="sleepDate">Date *</label>
+        <input type="date" id="sleepDate" name="sleep_date" required />
+      </div>
+      <div class="rx-field">
+        <label for="sleepTime">Bedtime *</label>
+        <input type="time" id="sleepTime" name="sleep_time" required />
+      </div>
+      <div class="rx-field">
+        <label for="wakeTime">Wake time *</label>
+        <input type="time" id="wakeTime" name="wake_time" required />
+      </div>
+      <div class="rx-field">
+        <label for="quality">Quality</label>
+        <select id="quality" name="quality">
+          <option value="poor">Poor</option>
+          <option value="average" selected>Average</option>
+          <option value="good">Good</option>
+          <option value="excellent">Excellent</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="notes">Notes</label>
+        <input type="text" id="notes" name="notes" maxlength="500" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Log Sleep</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Sleep Log</h2>
+    <div class="rx-table-wrap">
+      <table class="rx-table">
+        <thead><tr><th>Date</th><th>Bedtime</th><th>Wake</th><th>Duration</th><th>Quality</th><th></th></tr></thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+      <div class="rx-empty" id="emptyState" style="display:none;">No sleep logged yet.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/sleep.js?v=5"></script>
+</body>
+</html>

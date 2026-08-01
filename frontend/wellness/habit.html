@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Habit Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>✅ Habit Tracker</h1>
+      <p class="rx-subtitle">Build consistency, one check-in at a time.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>New Habit</h2>
+    <form class="rx-form" id="habitForm">
+      <div class="rx-field">
+        <label for="habitName">Habit name *</label>
+        <input type="text" id="habitName" name="name" placeholder="e.g. Read 20 minutes" required maxlength="150" />
+        <div class="rx-error" id="err_name"></div>
+      </div>
+      <div class="rx-field">
+        <label for="frequency">Frequency</label>
+        <select id="frequency" name="frequency">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="target">Target / period</label>
+        <input type="number" id="target" name="target_per_period" min="1" step="1" value="1" />
+      </div>
+      <div class="rx-field">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" maxlength="500" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Add Habit</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>Your Habits</h2>
+    <div class="rx-list" id="habitsList"></div>
+    <div class="rx-empty" id="emptyState" style="display:none;">No habits yet. Add one above to start building your streak.</div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/habit.js?v=5"></script>
+</body>
+</html>

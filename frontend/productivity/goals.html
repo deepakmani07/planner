@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goals · RoutineX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar-mount"></nav>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Goals</h1>
+          <p class="subtitle">Set the destination, track the distance.</p>
+        </div>
+        <button class="btn btn-primary" id="new-goal-btn">+ New goal</button>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="not_started">Not started</option>
+          <option value="in_progress">In progress</option>
+          <option value="completed">Completed</option>
+          <option value="abandoned">Abandoned</option>
+        </select>
+        <select id="filter-priority">
+          <option value="">All priorities</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input type="text" id="filter-category" placeholder="Filter by category…" />
+      </div>
+
+      <section class="grid grid-cards" id="goals-grid">
+        <div class="glass-card"><div class="skeleton" style="width:70%; margin-bottom:10px;"></div><div class="skeleton" style="width:40%;"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="goal-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="goal-modal-title">New Goal</h3>
+        <button class="modal-close" id="goal-modal-close">&times;</button>
+      </div>
+      <form id="goal-form">
+        <input type="hidden" id="goal-id" />
+        <div class="field">
+          <label for="goal-title">Title</label>
+          <input type="text" id="goal-title" required maxlength="150" placeholder="e.g. Finish final year project" />
+        </div>
+        <div class="field">
+          <label for="goal-description">Description</label>
+          <textarea id="goal-description" placeholder="What does success look like?"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="goal-category">Category</label>
+            <input type="text" id="goal-category" placeholder="academic, career, health…" />
+          </div>
+          <div class="field">
+            <label for="goal-priority">Priority</label>
+            <select id="goal-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="goal-status">Status</label>
+            <select id="goal-status">
+              <option value="not_started">Not started</option>
+              <option value="in_progress">In progress</option>
+              <option value="completed">Completed</option>
+              <option value="abandoned">Abandoned</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="goal-target-date">Target date</label>
+            <input type="date" id="goal-target-date" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="goal-progress">Progress: <span id="goal-progress-value">0</span>%</label>
+          <input type="range" id="goal-progress" min="0" max="100" value="0" style="width:100%;" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="goal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="goal-save-btn">Save goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/goals.js?v=5"></script>
+</body>
+</html>

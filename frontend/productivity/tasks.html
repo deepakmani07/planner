@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasks · RoutineX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar-mount"></nav>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Task Manager</h1>
+          <p class="subtitle">Small steps, checked off one at a time.</p>
+        </div>
+        <button class="btn btn-primary" id="new-task-btn">+ New task</button>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In progress</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <select id="filter-priority">
+          <option value="">All priorities</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input type="text" id="filter-category" placeholder="Filter by category…" />
+        <input type="date" id="filter-due-date" />
+        <button class="btn btn-ghost btn-sm" id="clear-filters-btn">Clear</button>
+      </div>
+
+      <section class="glass-card">
+        <div class="entry-list" id="tasks-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="task-modal-title">New Task</h3>
+        <button class="modal-close" id="task-modal-close">&times;</button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <div class="field">
+          <label for="task-title">Title</label>
+          <input type="text" id="task-title" required maxlength="150" placeholder="e.g. Submit assignment draft" />
+        </div>
+        <div class="field">
+          <label for="task-description">Description</label>
+          <textarea id="task-description" placeholder="Optional detail…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-status">Status</label>
+            <select id="task-status">
+              <option value="pending">Pending</option>
+              <option value="in_progress">In progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="task-due-date">Due date</label>
+            <input type="date" id="task-due-date" />
+          </div>
+          <div class="field">
+            <label for="task-due-time">Due time</label>
+            <input type="time" id="task-due-time" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="task-category">Category</label>
+            <input type="text" id="task-category" placeholder="study, work, personal…" />
+          </div>
+          <div class="field">
+            <label for="task-goal">Linked goal</label>
+            <select id="task-goal"><option value="">None</option></select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="task-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+  <script>RXAuth.requireAuth();</script>
+  <script src="../shared/js/nav.js?v=5"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/tasks.js?v=5"></script>
+</body>
+</html>

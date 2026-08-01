@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Self Care Tracker | RoutineX</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="rx-container">
+  <div class="rx-header">
+    <div>
+      <a class="rx-nav-back" href="index.html">&larr; All Trackers</a>
+      <h1>🧘 Self Care Tracker</h1>
+      <p class="rx-subtitle">Make time for yourself and track how you spend it.</p>
+    </div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Last 30 Entries</h2>
+    <div class="rx-stat" style="max-width:220px; margin-bottom:14px;">
+      <div class="rx-stat-value" id="statTotalMinutes">0 min</div><div class="rx-stat-label">Total Time</div>
+    </div>
+    <div class="rx-grid" id="byActivityGrid"></div>
+  </div>
+
+  <div class="rx-card">
+    <h2>Log Self Care</h2>
+    <form class="rx-form" id="selfcareForm">
+      <div class="rx-field">
+        <label for="activityType">Activity *</label>
+        <select id="activityType" name="activity_type" required>
+          <option value="meditation">Meditation</option>
+          <option value="exercise">Exercise</option>
+          <option value="reading">Reading</option>
+          <option value="journaling">Journaling</option>
+          <option value="therapy">Therapy</option>
+          <option value="hobby">Hobby</option>
+          <option value="rest">Rest</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="duration">Duration (min) *</label>
+        <input type="number" id="duration" name="duration_minutes" min="0" step="1" required />
+      </div>
+      <div class="rx-field">
+        <label for="moodAfter">Mood after</label>
+        <select id="moodAfter" name="mood_after">
+          <option value="">-</option>
+          <option value="happy">Happy</option>
+          <option value="calm">Calm</option>
+          <option value="neutral">Neutral</option>
+          <option value="tired">Tired</option>
+        </select>
+      </div>
+      <div class="rx-field">
+        <label for="entryDate">Date *</label>
+        <input type="date" id="entryDate" name="entry_date" required />
+      </div>
+      <div class="rx-field">
+        <label for="notes">Notes</label>
+        <input type="text" id="notes" name="notes" maxlength="500" />
+      </div>
+      <div class="rx-field">
+        <button type="submit" class="rx-btn rx-btn-primary">Add Entry</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rx-card">
+    <h2>History</h2>
+    <div class="rx-list" id="entriesList"></div>
+    <div class="rx-empty" id="emptyState" style="display:none;">No self-care activities logged yet.</div>
+  </div>
+</div>
+
+<script src="../shared/js/config.js?v=5"></script>
+<script src="../shared/js/auth.js?v=5"></script>
+<script>RXAuth.requireAuth();</script>
+<script src="../shared/js/nav.js?v=5"></script>
+<script src="assets/js/api.js?v=5"></script>
+<script src="assets/js/selfcare.js?v=5"></script>
+</body>
+</html>
